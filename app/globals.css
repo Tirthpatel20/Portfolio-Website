@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
 
 :root {
   color-scheme: dark;
@@ -1435,3 +1435,5 @@ p {
 @media(max-width:900px){ .page-shell { width:calc(100% - 44px); }.hero { min-height:auto; padding-top:78px; padding-bottom:80px; }.hero h1 { font-size:clamp(54px,10vw,88px); }.hero-art-wrap { width:100%; }.site-header { height:70px; }.stack-strip{justify-content:flex-start;} }
 @media(max-width:600px){.page-shell{width:calc(100% - 32px);}.hero{padding:65px 4% 76px;}.hero h1{font-size:clamp(48px,12.7vw,76px);}.hero-description{font-size:15px;}.section-wrap{padding-left:4%;padding-right:4%;}.hero-art{width:min(100%,340px);}.hero-actions{gap:16px;flex-wrap:wrap;}.hero-meta{left:4%;right:4%;font-size:8px;}.navigation.is-open{z-index:40;}.stack-strip{padding:17px 4%;gap:10px 16px;}.project-visual{min-height:260px;}.project-card:nth-child(3){grid-column:auto;}.contact-links{gap:12px;}.contact-email{flex-basis:100%;}.project-grid{grid-template-columns:minmax(0,1fr);}.work-section{padding-top:76px;padding-bottom:76px;}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+
+@media(max-width:760px){ .hero-art-wrap{position:relative; width:100%; margin:22px 0 0;}.hero-art{position:relative;top:auto;right:auto;opacity:1;width:min(100%,340px);}.orbit-label,.orbit-spark{display:block;}.hero-copy{min-width:0;}.hero h1{font-size:clamp(48px,12.7vw,86px);}.hero-meta{bottom:20px;} }

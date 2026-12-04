@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig, motion, useMotionValue, useReducedMotion
 import { projects, email, composeUrl, links, type Project } from "../lib/projects";
 import { ProjectArt } from "./project-art";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const sections = [{id:"work", label:"Selected work"},{id:"about",label:"About"},{id:"contact",label:"Let's talk"}];
 
 function Reveal({children, className, delay=0}: {children: ReactNode; className?: string; delay?:number}) {
@@ -88,7 +88,7 @@ export default function Portfolio(){
           <motion.p {...enter(.27)} className="hero-description">Hey, I’m Tirth — I build thoughtful digital products, from the interface you see to the systems that make it work.</motion.p>
           <motion.div {...enter(.36)} className="hero-actions"><motion.a whileHover={{y:-3}} whileTap={{scale:.98}} className="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></motion.a><a className="text-link" href="#about">A bit about me <span aria-hidden="true">↗</span></a></motion.div>
         </div>
-        <motion.div className="hero-art-wrap" style={reduced?undefined:{y:heroY}} {...enter(.2)}><Orbit/></motion.div>
+        <motion.div className="hero-art-wrap" style={reduced?undefined:{y:heroY}}><motion.div className="w-full grid place-items-center" {...enter(.2)}><Orbit/></motion.div></motion.div>
         <div className="hero-meta"><span>DESIGN-MINDED. SYSTEMS-DRIVEN.</span><a className="scroll-hint" href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div><div className="hero-index" aria-hidden="true">01 — 03</div>
       </section>
       <div className="stack-strip" aria-label="Core technologies"><span>TOOLKIT /</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Redis</span><span>Node.js</span><span>React</span></div>
