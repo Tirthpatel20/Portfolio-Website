@@ -1494,3 +1494,77 @@ html::-webkit-scrollbar { display: none; }
   .about-reveal { opacity: 1 !important; transform: none !important; }
   .about-cta:hover span { transform: none; }
 }
+
+/* Hero text and scroll cue */
+.hero-copy { padding-top: 16px; padding-bottom: 0; }
+.hero-copy .eyebrow {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+.hero-copy h1 {
+  margin: 24px 0 32px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  word-spacing: normal;
+  line-height: .95;
+}
+.hero-copy h1 > span { display: block; white-space: nowrap; }
+.hero-copy .hero-description {
+  max-width: 40ch;
+  margin-bottom: 40px;
+  color: var(--muted);
+  font-size: clamp(19px, 1.4vw, 21px);
+  font-weight: 400;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.hero-actions .button, .hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.hero-secondary { gap: 8px; color: var(--text); }
+.hero-secondary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-secondary span { transition: transform 180ms ease; }
+.hero-secondary:hover span { transform: translateX(4px); }
+.hero .hero-meta {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: .14em;
+  bottom: 24px;
+}
+@media (min-width: 901px) {
+  .hero .hero-meta {
+    top: min(calc(100% - 40px), calc(100svh - 118px));
+    bottom: auto;
+  }
+}
+@media (760px < width <= 900px) {
+  .hero { padding-bottom: 96px; }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  .hero-copy { align-self: start; padding-top: 4px; }
+}
+@media (width < 768px) {
+  .hero-copy { min-width: 0; }
+  .hero-copy h1 {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .18em;
+    font-size: clamp(48px, 13vw, 96px);
+  }
+  .hero-copy .hero-description { font-size: 18px; }
+  .hero-copy .hero-actions { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero-actions .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-secondary:hover span { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .hero-copy { margin-inline: calc(22px - (100vw - 100%) / 2); }
+}

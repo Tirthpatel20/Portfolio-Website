@@ -10,6 +10,24 @@ import { Toolkit } from "./toolkit";
 import { About } from "./about";
 import { Contact, ContactFooter } from "./contact";
 
+type HeroCopy = {
+  eyebrow: readonly [string, string];
+  name: readonly [string, string];
+  tagline: string;
+  ctaPrimary: { label: string; href: string };
+  ctaSecondary: { label: string; href: string };
+  scrollCue: { label: string; href: string };
+};
+
+const heroCopy: HeroCopy = {
+  eyebrow: ["FULL-STACK DEVELOPER", "BIT MESRA"],
+  name: ["Tirth", "Patel."],
+  tagline: "I build full-stack web apps and the systems behind them, from live click analytics to an AI-powered academic dashboard.",
+  ctaPrimary: { label: "Explore my work", href: "#work" },
+  ctaSecondary: { label: "About me", href: "#about" },
+  scrollCue: { label: "SCROLL TO EXPLORE", href: "#toolkit" },
+};
+
 const motionQuery = "(prefers-reduced-motion: reduce)";
 function subscribeMotion(update: () => void) {
   const media = window.matchMedia(motionQuery);
@@ -120,13 +138,25 @@ export default function Portfolio(){
     </header>
     <main>
       <section ref={hero} className="hero" id="home" aria-labelledby="hero-title">
-        <div className="hero-copy"><motion.p {...enter(0)} className="eyebrow"><span className="status-dot"/> FULL-STACK DEVELOPER <span className="eyebrow-divider">/</span> BIT MESRA</motion.p>
-          <h1 id="hero-title"><span className="headline-mask"><motion.span {...enter(.08)}>Tirth</motion.span></span><span className="headline-mask"><motion.span {...enter(.17)} className="headline-accent">Patel.</motion.span></span></h1>
-          <motion.p {...enter(.27)} className="hero-description">I build web apps and the systems behind them, from live analytics to appointment scheduling.</motion.p>
-          <motion.div {...enter(.36)} className="hero-actions"><motion.a whileHover={{y:-3}} whileTap={{scale:.98}} className="button button-primary" href="#work">Explore my work</motion.a><a className="text-link" href="#about">A bit about me</a></motion.div>
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="status-dot" aria-hidden="true"/>
+            <span>{heroCopy.eyebrow[0]} / {heroCopy.eyebrow[1]}</span>
+          </p>
+          <h1 id="hero-title">
+            <span>{heroCopy.name[0]}</span>{" "}
+            <span className="headline-accent">{heroCopy.name[1]}</span>
+          </h1>
+          <p className="hero-description">{heroCopy.tagline}</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href={heroCopy.ctaPrimary.href}>{heroCopy.ctaPrimary.label}</a>
+            <a className="hero-secondary" href={heroCopy.ctaSecondary.href}>
+              {heroCopy.ctaSecondary.label} <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
         <motion.div className="hero-art-wrap" style={reduced?undefined:{y:heroY}}><motion.div className="w-full grid place-items-center" {...enter(.2)}><Sculpture/></motion.div></motion.div>
-        <div className="hero-meta"><a className="scroll-hint" href="#toolkit">SCROLL TO EXPLORE</a></div>
+        <div className="hero-meta"><a className="scroll-hint" href={heroCopy.scrollCue.href}>{heroCopy.scrollCue.label}</a></div>
       </section>
       <Toolkit reducedMotion={reduced}/>
       <section className="work-section section-wrap" id="work" aria-labelledby="work-title">
